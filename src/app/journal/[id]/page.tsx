@@ -43,20 +43,6 @@ export default function JournalEntryPage() {
 
   useEffect(() => {
     loadBookAndEntries();
-    
-    const channel = supabase
-      .channel('journal_changes')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'journal_entries' },
-        (payload) => {
-          console.log('Change received!', payload);
-          loadBookAndEntries();
-        }
-      )
-      .subscribe();
-
-    return () => { supabase.removeChannel(channel); };
   }, []);
 
   const loadBookAndEntries = async () => {
